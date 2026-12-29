@@ -18,12 +18,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.6'
           extensions: mbstring, xml, zip, curl
           coverage: none
       
@@ -32,12 +32,13 @@ jobs:
       
       - name: Cache Composer packages
         id: composer-cache
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+          # composer.lock はコミットしていないため composer.json をキーにする
+          key: ${{ runner.os }}-php8.6-${{ hashFiles('composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-php-
+            ${{ runner.os }}-php8.6-
       
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
