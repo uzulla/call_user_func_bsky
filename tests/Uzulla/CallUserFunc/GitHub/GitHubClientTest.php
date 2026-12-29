@@ -14,21 +14,15 @@ use GuzzleHttp\Middleware;
 
 class GitHubClientTest extends TestCase
 {
-    /** @var array<int, array<string, mixed>> */
-    private $container = [];
-    
     /**
      * @param array<int, Response> $responses
      */
     private function createMockClient(array $responses): Client
     {
-        $this->container = [];
-        /** @var callable $history */
-        $history = Middleware::history($this->container);
+        $container = [];
+        $history = Middleware::history($container);
         
-        /** @var array<int, mixed> $queue */
-        $queue = $responses;
-        $mock = new MockHandler($queue);
+        $mock = new MockHandler($responses);
         $handlerStack = HandlerStack::create($mock);
         $handlerStack->push($history);
         

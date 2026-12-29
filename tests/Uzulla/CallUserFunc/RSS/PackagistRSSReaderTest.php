@@ -37,9 +37,9 @@ XML;
     public function testParseRSSContent(): void
     {
         // テスト用のモッククライアントを作成
-        $mockClient = $this->createMock(\GuzzleHttp\Client::class);
-        $mockResponse = $this->createMock(\Psr\Http\Message\ResponseInterface::class);
-        $mockStream = $this->createMock(\Psr\Http\Message\StreamInterface::class);
+        $mockClient = $this->createStub(\GuzzleHttp\Client::class);
+        $mockResponse = $this->createStub(\Psr\Http\Message\ResponseInterface::class);
+        $mockStream = $this->createStub(\Psr\Http\Message\StreamInterface::class);
         $mockStream->method('__toString')->willReturn($this->sampleRSS);
         $mockResponse->method('getBody')->willReturn($mockStream);
         $mockClient->method('get')->willReturn($mockResponse);
