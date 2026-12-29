@@ -77,7 +77,7 @@ class PostPackagesCommand extends Command
         }
         
         try {
-            return $app->run($limit, $dryRun, $output);
+            return $app->run(is_numeric($limit) ? (int) $limit : 100, (bool) $dryRun, $output);
         } catch (\Exception $e) {
             $output->writeln(sprintf('<error>エラー: %s</error>', $e->getMessage()));
             return Command::FAILURE;
