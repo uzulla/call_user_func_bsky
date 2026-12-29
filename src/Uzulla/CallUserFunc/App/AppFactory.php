@@ -76,7 +76,7 @@ class AppFactory
             'error' => Logger::ERROR,
         ];
         
-        $level = $logLevelMap[$logLevel] ?? Logger::INFO;
+        $level = is_string($logLevel) ? ($logLevelMap[$logLevel] ?? Logger::INFO) : Logger::INFO;
         
         $logger = new Logger('packagist-to-bluesky');
         $logger->pushHandler(new StreamHandler(

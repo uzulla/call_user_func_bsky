@@ -17,9 +17,9 @@ class PackagistToBlueSkyAppTest extends TestCase
     public function testExecuteWithNoPackages(): void
     {
         // モックの作成
-        $rssReader = $this->createMock(PackagistRSSReader::class);
-        $blueSkyClient = $this->createMock(BlueSkyClient::class);
-        $formatter = $this->createMock(PackagistFormatter::class);
+        $rssReader = $this->createStub(PackagistRSSReader::class);
+        $blueSkyClient = $this->createStub(BlueSkyClient::class);
+        $formatter = $this->createStub(PackagistFormatter::class);
         
         // モックの設定
         $rssReader->method('fetchPackages')->willReturn([]);
@@ -34,7 +34,7 @@ class PackagistToBlueSkyAppTest extends TestCase
         $_ENV['LAST_ITEM_PUBDATE'] = (new \DateTime('2025-03-12 00:00:00'))->getTimestamp();
         
         // GitHubClientのモック作成
-        $githubClient = $this->createMock(\Uzulla\CallUserFunc\GitHub\GitHubClient::class);
+        $githubClient = $this->createStub(\Uzulla\CallUserFunc\GitHub\GitHubClient::class);
         $githubClient->method('getLastPackagePubDate')->willReturn(null);
         
         // アプリケーションの作成
@@ -58,9 +58,9 @@ class PackagistToBlueSkyAppTest extends TestCase
     public function testExecuteWithPackages(): void
     {
         // モックの作成
-        $rssReader = $this->createMock(PackagistRSSReader::class);
-        $blueSkyClient = $this->createMock(BlueSkyClient::class);
-        $formatter = $this->createMock(PackagistFormatter::class);
+        $rssReader = $this->createStub(PackagistRSSReader::class);
+        $blueSkyClient = $this->createStub(BlueSkyClient::class);
+        $formatter = $this->createStub(PackagistFormatter::class);
         
         // パッケージデータの作成
         $packages = [
@@ -103,7 +103,7 @@ Example package description
         $_ENV['LAST_ITEM_PUBDATE'] = (new \DateTime('2025-03-12 00:00:00'))->getTimestamp();
         
         // GitHubClientのモック作成
-        $githubClient = $this->createMock(\Uzulla\CallUserFunc\GitHub\GitHubClient::class);
+        $githubClient = $this->createStub(\Uzulla\CallUserFunc\GitHub\GitHubClient::class);
         $githubClient->method('getLastPackagePubDate')->willReturn(new \DateTime('2025-03-12 00:00:00'));
         $githubClient->method('setLastPackagePubDate')->willReturn(true);
         
@@ -134,9 +134,9 @@ Example package description
     public function testExecuteWithAuthenticationError(): void
     {
         // モックの作成
-        $rssReader = $this->createMock(PackagistRSSReader::class);
-        $blueSkyClient = $this->createMock(BlueSkyClient::class);
-        $formatter = $this->createMock(PackagistFormatter::class);
+        $rssReader = $this->createStub(PackagistRSSReader::class);
+        $blueSkyClient = $this->createStub(BlueSkyClient::class);
+        $formatter = $this->createStub(PackagistFormatter::class);
         
         // モックの設定
         $blueSkyClient->method('authenticate')->willThrowException(new \RuntimeException('認証エラー'));
@@ -151,7 +151,7 @@ Example package description
         $_ENV['GITHUB_REPOSITORY_NAME'] = 'test-repo';
         
         // GitHubClientのモック作成
-        $githubClient = $this->createMock(\Uzulla\CallUserFunc\GitHub\GitHubClient::class);
+        $githubClient = $this->createStub(\Uzulla\CallUserFunc\GitHub\GitHubClient::class);
         
         // アプリケーションの作成
         $app = new PackagistToBlueSkyApp($rssReader, $blueSkyClient, $formatter, $githubClient);
