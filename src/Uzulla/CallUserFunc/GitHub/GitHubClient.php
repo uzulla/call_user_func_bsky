@@ -18,25 +18,17 @@ class GitHubClient
     protected Client $httpClient;
     private ?LoggerInterface $logger;
     private ?string $authToken;
-    private ?string $repoOwner;
-    private ?string $repoName;
 
     /**
      * @param string|null $authToken GitHub API認証トークン
-     * @param string|null $repoOwner リポジトリオーナー
-     * @param string|null $repoName リポジトリ名
      * @param LoggerInterface|null $logger ロガー
      */
     public function __construct(
         ?string $authToken = null,
-        ?string $repoOwner = null,
-        ?string $repoName = null,
         ?LoggerInterface $logger = null
     )
     {
         $this->authToken = $authToken;
-        $this->repoOwner = $repoOwner;
-        $this->repoName = $repoName;
         $this->logger = $logger;
 
         $headers = [
@@ -294,7 +286,7 @@ class GitHubClient
         $githubRepository = $_ENV['GITHUB_REPOSITORY'] ?? null;
         $githubTokenForUpdateRepoVar = $_ENV['GH_TOKEN_FOR_UPDATE_REPO_VAR'] ?? null;
         
-        if ($githubTokenForUpdateRepoVar !== null && $githubRepository !== null) {
+        if (is_string($githubTokenForUpdateRepoVar) && is_string($githubRepository)) {
             try {
                 $this->logger?->info('Attempting to update GitHub Actions Variable', [
                     'repository' => $githubRepository,
