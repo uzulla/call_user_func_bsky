@@ -34,15 +34,10 @@ class AppFactory
         
         $blueSkyClient = new BlueSkyClient($logger);
 
-        $githubToken = $_ENV['GITHUB_TOKEN'] ?? null;
-        // GitHub Actionsの環境変数を優先的に使用
-        $repoOwner = $_ENV['GITHUB_REPOSITORY_OWNER'] ?? null;
-        $repoName = $_ENV['GITHUB_REPOSITORY_NAME'] ?? null;
+        $githubToken = self::envString('GITHUB_TOKEN');
         
         $githubClient = new GitHubClient(
             $githubToken,
-            $repoOwner,
-            $repoName,
             $logger
         );
         
@@ -61,6 +56,19 @@ class AppFactory
         );
     }
     
+    /**
+     * 環境変数を文字列として取得する
+     *
+     * @param string $name 環境変数名
+     * @return string|null 未設定または文字列でない場合はnull
+     */
+    private static function envString(string $name): ?string
+    {
+        $value = $_ENV[$name] ?? null;
+
+        return is_string($value) ? $value : null;
+    }
+
     /**
      * ロガーを作成する
      *

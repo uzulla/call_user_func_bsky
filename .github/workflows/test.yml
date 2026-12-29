@@ -35,5 +35,8 @@ jobs:
       - name: Run tests
         run: vendor/bin/phpunit --display-deprecations --display-warnings --display-notices
 
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --no-progress
+
       - name: Smoke test console
         run: php bin/console list
